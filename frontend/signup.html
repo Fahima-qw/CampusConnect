@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign Up | CampusConnect</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body class="login-page">
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+            <div class="login-logo">
+                CampusConnect
+            </div>
+
+            <p class="login-subtitle">
+                Lost & Found for your campus
+            </p>
+
+
+            <h2>Create Student Account</h2>
+
+            <p class="login-welcome">
+                Create your account to access CampusConnect.
+            </p>
+
+
+            <form id="signupForm">
+
+                <label for="studentName">
+                    Full Name
+                </label>
+
+                <input type="text" id="studentName" placeholder="Enter your full name" required>
+
+
+                <label for="studentId">
+                    Student ID
+                </label>
+
+                <input type="text" id="studentId" placeholder="Enter your Student ID" required>
+
+
+                <label for="email">
+                    Email
+                </label>
+
+                <input type="email" id="email" placeholder="Enter your email" required>
+
+
+                <label for="password">
+                    Password
+                </label>
+
+                <div class="password-container">
+
+                    <input type="password" id="password" placeholder="Create a password" required>
+
+                    <button type="button" class="show-password" onclick="togglePassword('password', this)">
+                        Show
+                    </button>
+
+                </div>
+
+
+                <label for="confirmPassword">
+                    Confirm Password
+                </label>
+
+                <div class="password-container">
+
+                    <input type="password" id="confirmPassword" placeholder="Re-enter your password" required>
+
+                    <button type="button" class="show-password" onclick="togglePassword('confirmPassword', this)">
+                        Show
+                    </button>
+
+                </div>
+
+
+                <button type="submit" class="login-button">
+                    Create Account
+                </button>
+
+            </form>
+
+
+            <div id="signupMessage" class="signup-message">
+            </div>
+
+            <p class="login-note">
+
+                Already have an account?
+
+                <a href="login.html">
+                    Login
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // Show / Hide Password
+
+        function togglePassword(
+            inputId,
+            button
+        ) {
+
+            const input =
+                document.getElementById(inputId);
+
+
+            if (input.type === "password") {
+
+                input.type = "text";
+
+                button.textContent = "Hide";
+
+            } else {
+
+                input.type = "password";
+
+                button.textContent = "Show";
+
+            }
+
+        }
+
+
+        // Sign Up Validation
+
+        const signupForm =
+            document.getElementById("signupForm");
+
+        const signupMessage =
+            document.getElementById("signupMessage");
+
+
+        signupForm.addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+
+                const studentName =
+                    document.getElementById(
+                        "studentName"
+                    ).value.trim();
+
+
+                const studentId =
+                    document.getElementById(
+                        "studentId"
+                    ).value.trim();
+
+
+                const email =
+                    document.getElementById(
+                        "email"
+                    ).value.trim();
+
+
+                const password =
+                    document.getElementById(
+                        "password"
+                    ).value;
+
+
+                const confirmPassword =
+                    document.getElementById(
+                        "confirmPassword"
+                    ).value;
+
+
+                // Check passwords
+
+                if (password !== confirmPassword) {
+
+                    signupMessage.textContent =
+                        "Passwords do not match.";
+
+                    return;
+
+                }
+
+
+                signupMessage.textContent =
+                    "Creating your account...";
+
+
+                try {
+
+                    const response = await fetch(
+                        "http://localhost:3000/api/signup",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+
+                            body: JSON.stringify({
+                                studentName: studentName,
+                                studentId: studentId,
+                                email: email,
+                                password: password
+                            })
+                        }
+                    );
+
+                    const data = await response.json();
+
+                    console.log("Signup response:", data);
+
+
+                    if (response.ok) {
+
+                        signupMessage.innerHTML = `
+            <div class="success-box">
+
+                <span class="success-icon">
+                    ✓
+                </span>
+
+                <span>
+                    Account created successfully!
+                </span>
+
+            </div>
+
+            <a
+                href="login.html"
+                class="go-login-button"
+            >
+                Go to Login
+            </a>
+        `;
+
+                    } else {
+
+                        signupMessage.textContent =
+                            data.message ||
+                            "Signup failed. Please try again.";
+
+                    }
+
+
+                } catch (error) {
+
+                    console.error(
+                        "Signup error:",
+                        error
+                    );
+
+                    signupMessage.textContent =
+                        "Unable to connect to the server.";
+
+                }
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

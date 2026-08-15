@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusConnect</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+
+        <h1>CampusConnect</h1>
+
+        <nav>
+
+            <a href="#">Home</a>
+
+            <a href="#">Lost Items</a>
+
+            <a href="#">Found Items</a>
+
+            <div class="student-info">
+
+                <span>
+                    Welcome,
+                    <strong id="headerStudentName">
+                        Student
+                    </strong>
+                </span>
+
+                <small id="headerStudentId">
+                    Student ID
+                </small>
+
+            </div>
+
+            <button id="logoutButton" class="logout-button">
+                Logout
+            </button>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+
+        <section class="hero">
+
+            <h2>
+                Welcome back, <span id="studentNameDisplay">Student</span>!
+            </h2>
+
+            <p>
+                A simple way to find lost belongings
+                and report items found on campus.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button id="reportLostBtn">
+                    Report Lost Item
+                </button>
+
+                <button id="reportFoundBtn">
+                    Report Found Item
+                </button>
+
+            </div>
+
+        </section>
+        <!-- Dashboard Statistics -->
+
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+
+                <div class="stat-number" id="totalReports">
+                    0
+                </div>
+
+                <div class="stat-label">
+                    Total Reports
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-number" id="lostReports">
+                    0
+                </div>
+
+                <div class="stat-label">
+                    Lost Items
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-number" id="foundReports">
+                    0
+                </div>
+
+                <div class="stat-label">
+                    Found Items
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-number" id="matchReports">
+                    0
+                </div>
+
+                <div class="stat-label">
+                    Possible Matches
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Search Section -->
+
+        <section class="search-section">
+
+            <h2>Search Lost & Found</h2>
+
+            <div class="search-box">
+
+                <input type="text" id="searchInput" placeholder="Search for an item...">
+
+                <button id="searchButton">
+                    Search
+                </button>
+
+            </div>
+
+
+            <div class="filters">
+
+                <button class="filter active" data-type="all">
+                    All
+                </button>
+
+                <button class="filter" data-type="lost">
+                    Lost
+                </button>
+
+                <button class="filter" data-type="found">
+                    Found
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Report Item Section -->
+
+        <section id="reportSection" class="report-section">
+
+            <h2 id="reportTitle">
+                Report an Item
+            </h2>
+
+
+            <form id="reportForm">
+
+                <label for="itemName">
+                    Item Name
+                </label>
+
+                <input type="text" id="itemName" placeholder="Example: Black Wallet" required>
+
+
+                <label for="itemType">
+                    Report Type
+                </label>
+
+                <select id="itemType" required>
+
+                    <option value="">
+                        Select Type
+                    </option>
+
+                    <option value="lost">
+                        Lost Item
+                    </option>
+
+                    <option value="found">
+                        Found Item
+                    </option>
+
+                </select>
+
+
+                <label for="category">
+                    Category
+                </label>
+
+                <select id="category" required>
+
+                    <option value="">
+                        Select Category
+                    </option>
+
+                    <option value="electronics">
+                        Electronics
+                    </option>
+
+                    <option value="documents">
+                        Documents
+                    </option>
+
+                    <option value="accessories">
+                        Accessories
+                    </option>
+
+                    <option value="books">
+                        Books
+                    </option>
+
+                    <option value="other">
+                        Other
+                    </option>
+
+                </select>
+
+
+                <label for="location">
+                    Location
+                </label>
+
+                <input type="text" id="location" placeholder="Example: College Library" required>
+
+
+                <label for="date">
+                    Date
+                </label>
+
+                <input type="date" id="date" required>
+
+
+                <label for="description">
+                    Description
+                </label>
+
+                <textarea id="description" rows="4" placeholder="Describe the item..." required></textarea>
+
+
+                <button type="submit">
+                    Submit Report
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Recent Reports -->
+
+        <section class="reports-section">
+
+            <h2>
+                Recent Reports
+            </h2>
+
+            <div id="reportsContainer" class="reports-container">
+
+                <!-- Reports are loaded from MongoDB -->
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- View Details Modal -->
+
+    <div id="detailsModal" class="details-modal">
+
+        <div class="details-box">
+
+            <button id="closeDetailsBtn" class="close-details">
+                ×
+            </button>
+
+
+            <span id="detailsStatus" class="status">
+            </span>
+
+
+            <h2 id="detailsName">
+                Item Name
+            </h2>
+
+
+            <p>
+                <strong>Category:</strong>
+                <span id="detailsCategory"></span>
+            </p>
+
+
+            <p>
+                <strong>Location:</strong>
+                <span id="detailsLocation"></span>
+            </p>
+
+
+            <p>
+                <strong>Date:</strong>
+                <span id="detailsDate"></span>
+            </p>
+
+
+            <p>
+                <strong>Description:</strong>
+            </p>
+
+            <p id="detailsDescription">
+            </p>
+
+
+            <div id="possibleMatches" class="possible-matches">
+
+                <p class="checking-match">
+                    Checking for possible matches...
+                </p>
+
+            </div>
+
+
+            <button id="closeDetailsButton" class="close-modal-button">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

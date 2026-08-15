@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | CampusConnect</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body class="login-page">
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+            <div class="login-logo">
+                CampusConnect
+            </div>
+
+            <p class="login-subtitle">
+                Lost & Found for your campus
+            </p>
+
+
+            <h2>Student Login</h2>
+
+            <p class="login-welcome">
+                Login to access your student dashboard.
+            </p>
+
+
+            <form id="loginForm">
+
+                <label for="studentId">
+                    Student ID
+                </label>
+
+                <input type="text" id="studentId" placeholder="Enter your Student ID" required>
+
+
+                <label for="password">
+                    Password
+                </label>
+
+                <div class="password-container">
+
+                    <input type="password" id="password" placeholder="Enter your password" required>
+
+                    <button type="button" class="show-password" onclick="togglePassword('password', this)">
+                        Show
+                    </button>
+
+                </div>
+
+
+                <button type="submit" class="login-button">
+                    Login
+                </button>
+
+            </form>
+
+
+            <p id="loginMessage" class="login-message"></p>
+
+
+            <p class="login-note">
+                New to CampusConnect?
+                <a href="signup.html">
+                    Create an account
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script>
+        function togglePassword(inputId, button) {
+
+            const input =
+                document.getElementById(inputId);
+
+
+            if (input.type === "password") {
+
+                input.type = "text";
+
+                button.textContent = "Hide";
+
+            } else {
+
+                input.type = "password";
+
+                button.textContent = "Show";
+
+            }
+
+        }
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        const loginMessage =
+            document.getElementById("loginMessage");
+
+
+        loginForm.addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+
+                const studentId =
+                    document.getElementById(
+                        "studentId"
+                    ).value.trim();
+
+
+
+
+
+                const password =
+                    document.getElementById(
+                        "password"
+                    ).value;
+
+
+                // Check fields
+                if (
+                    studentId === "" ||
+                    password === ""
+                ) {
+
+                    loginMessage.textContent =
+                        "Please fill in all fields.";
+
+                    return;
+
+                }
+
+
+                loginMessage.textContent =
+                    "Logging in...";
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            "http://localhost:3000/api/login",
+                            {
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body: JSON.stringify({
+
+                                    studentId:
+                                        studentId,
+
+                                    password:
+                                        password
+
+                                })
+                            }
+                        );
+
+
+                    const data =
+                        await response.json();
+
+
+                    console.log(
+                        "Login response:",
+                        data
+                    );
+
+
+                    if (!response.ok) {
+
+                        loginMessage.textContent =
+                            data.message ||
+                            "Login failed.";
+
+                        return;
+
+                    }
+
+
+                    // Save logged-in student
+
+                    localStorage.setItem(
+                        "studentId",
+                        data.student.studentId
+                    );
+
+
+                    localStorage.setItem(
+                        "studentName",
+                        data.student.studentName
+                    );
+
+
+                    localStorage.setItem(
+                        "studentEmail",
+                        data.student.email
+                    );
+
+
+                    // Go to dashboard
+
+                    window.location.href =
+                        "index.html";
+
+
+                } catch (error) {
+
+                    console.error(
+                        "Login error:",
+                        error
+                    );
+
+
+                    loginMessage.textContent =
+                        "Unable to connect to the server.";
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
