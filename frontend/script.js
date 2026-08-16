@@ -118,8 +118,7 @@ async function loadReports() {
     try {
 
         const response =
-            await fetch("http://localhost:3000/api/reports");
-
+            await fetch("https://campusconnect-3-ih51.onrender.com/api/reports");
         if (!response.ok) {
             throw new Error("Failed to fetch reports");
         }
@@ -344,7 +343,7 @@ reportForm.addEventListener("submit", async function (event) {
     try {
 
         const response =
-            await fetch("http://localhost:3000/api/reports", {
+            await fetch("https://campusconnect-3-ih51.onrender.com/api/reports", {
 
                 method: "POST",
 
@@ -456,7 +455,7 @@ async function openDetails(report) {
     try {
 
         const response = await fetch(
-            `http://localhost:3000/api/matches/${report._id}`
+            `https://campusconnect-3-ih51.onrender.com/api/matches/${report._id}`
         );
 
 
